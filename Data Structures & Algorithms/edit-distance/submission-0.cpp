@@ -1,0 +1,30 @@
+class Solution {
+public:
+    int minDistance(string s1, string s2) {
+        int n=s1.size();
+        int m=s2.size();
+        if(n==0){
+            return m;
+        }
+        if(m==0){
+            return n;
+        }
+        vector<int>prev(m+1,0),curr(m+1,0);
+        for(int j=0;j<=m;j++){
+            prev[j]=j;
+        }
+        for(int i=1;i<=n;i++){
+            curr[0]=i;
+            for(int j=1;j<=m;j++){
+                if(s1[i-1]==s2[j-1]){
+                    curr[j]=prev[j-1];
+                }else{
+                    curr[j]=1+min({prev[j-1],prev[j],curr[j-1]});
+                }
+            }
+            swap(prev,curr);
+        }
+        return prev[m];
+        
+    }
+};
